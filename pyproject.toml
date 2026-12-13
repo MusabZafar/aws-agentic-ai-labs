@@ -1,0 +1,27 @@
+[project]
+name = "aws-agentic-ai-labs"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "boto3>=1.42,<2",
+  "pydantic>=2.10,<3",
+  "python-dotenv>=1.2,<2",
+  "pypdf>=6,<8",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.12"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["labkit"]
+
+[tool.pytest.ini_options]
+testpaths = ["labs", "tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
