@@ -1,0 +1,9 @@
+[
+  {"id":"E1","time":"2026-05-01T10:00:00Z","kind":"metric","error_pct":0.2,"p95_ms":145},
+  {"id":"E2","time":"2026-05-01T10:02:00Z","kind":"deploy","detail":"Checkout v8 reduced the database pool from 40 connections to 8."},
+  {"id":"E3","time":"2026-05-01T10:03:00Z","kind":"log","detail":"Checkout timed out waiting for a free database connection."},
+  {"id":"E4","time":"2026-05-01T10:04:00Z","kind":"metric","error_pct":12.4,"p95_ms":2410},
+  {"id":"E5","time":"2026-05-01T10:05:00Z","kind":"log","detail":"Database CPU stable at 35 percent."},
+  {"id":"E6","time":"2026-05-01T10:08:00Z","kind":"rollback","detail":"Checkout v7 restored the pool to 40."},
+  {"id":"E7","time":"2026-05-01T10:10:00Z","kind":"metric","error_pct":0.3,"p95_ms":170}
+]

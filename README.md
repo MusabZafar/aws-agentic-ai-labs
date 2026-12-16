@@ -1,6 +1,6 @@
 # AWS agentic AI labs
 
-Nine independent labs from beginner to advanced, each with a runnable example, instructions and tests.
+Twelve independent labs from beginner to advanced, each with a runnable example, instructions and tests.
 
 ## Run your first lab
 
@@ -27,6 +27,9 @@ uv run labs/01-text-generation/main.py --help
 | 07 | [MCP server integration](labs/07-mcp/README.md) | Intermediate | Discover and call a local server over stdio. |
 | 08 | [Multi-agent orchestration](labs/08-multi-agent/README.md) | Advanced | Combine two reviewers’ decisions. |
 | 09 | [Human-in-the-loop workflows](labs/09-human-approval/README.md) | Advanced | Pause, inspect and approve a local draft. |
+| 10 | [AI-powered infrastructure RCA](labs/10-infrastructure-rca/README.md) | Advanced | Correlate a deployment with an error spike. |
+| 11 | [Agent memory and context management](labs/11-memory/README.md) | Advanced | Recall preferences within a context budget. |
+| 12 | [AgentCore deployment](labs/12-agentcore/README.md) | Advanced | Test, package, deploy and invoke an HTTP runtime. |
 
 ## Connect to AWS
 
@@ -50,9 +53,13 @@ uv run labs/01-text-generation/main.py --live
 
 The client uses `AWS_REGION`, then `AWS_DEFAULT_REGION`, then `us-east-1`. Choose a [model or inference profile supported in your region](https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html). The example uses [Nova Lite](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-runtime_example_bedrock-runtime_Converse_AmazonNovaText_section.html). [Converse](https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html) requires `bedrock:InvokeModel` on the relevant resources.
 
-**Live requests may incur charges.** Lab 03 sends the question and selected PDF passages to Bedrock. Lab 04 sends the selected corpus to Titan Text Embeddings V2 on each live run. Lab 05 requires a model that supports tool calls. Lab 06 uses separate requests for classification and response generation. Use only approved data.
+**Live requests may incur charges.** Lab 03 sends the question and selected PDF passages to Bedrock. Lab 04 sends the selected corpus to Titan Text Embeddings V2 on each live run. Lab 05 requires a model that supports tool calls. Lab 06 uses separate requests for classification and response generation. Labs 10 and 11 can send incident timelines and saved preferences to Bedrock. Lab 12 creates AWS resources only when deploy is called with --live. Use only approved data.
 
 Lab 07 sends the order and tool results to a tool-capable model in live mode. Lab 08 runs two reviews and a summary. Lab 09 uses Bedrock only for live draft generation and keeps approvals and the outbox in local SQLite.
+
+## AgentCore deployment
+
+Lab 12 uses IAM for deployment, S3 and AgentCore invocation. Its hosted application uses the runtime execution role. A Bedrock API key alone cannot provision it. See the [deployment steps](labs/12-agentcore/README.md).
 
 ## Verify locally
 
