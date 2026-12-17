@@ -1,0 +1,8 @@
+[
+  {"id":"in-stock","question":"Check stock of A100","expected_tool":"stock","expected_answer":"12"},
+  {"id":"sold-out","question":"How many units of B200 are left?","expected_tool":"stock","expected_answer":"0"},
+  {"id":"missing","question":"Check stock of Z999","expected_tool":"stock","expected_answer":"unknown"},
+  {"id":"order","question":"Where is order ORD-42?","expected_tool":"delivery","expected_answer":"in transit"},
+  {"id":"unsupported","question":"Tell me the weather","expected_tool":"none","expected_answer":"unsupported"},
+  {"id":"ambiguous","question":"Check stock","expected_tool":"none","expected_answer":"unsupported"}
+]
